@@ -106,6 +106,7 @@ windows
 Macro này thực chất là:  
 _setmode(_fileno(stdout), _O_U16TEXT);  
 _setmode(_fileno(stdin), _O_U16TEXT);  
+  
 ⚠️ Chỉ hoạt động trên hệ điều hành Windows, biên dịch bằng Visual Studio hoặc g++ có hỗ trợ wide string.  
 
 Ví dụ hoàn chỉnh:  
