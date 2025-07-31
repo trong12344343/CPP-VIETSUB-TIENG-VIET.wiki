@@ -23,6 +23,38 @@ ket_thuc
   
 **Nếu dùng windows visual studio hoặc tương tự ghi thêm từ "windows" **  
 **nếu viết tiếng việt thì thêm L trước ""**  
+  
+**Hệ thống hỗ trợ Unicode: windows**  
+Để xuất Unicode tiếng Việt (có dấu), cần có lệnh:  
+windows   
+Macro này thực chất là:  
+_setmode(_fileno(stdout), _O_U16TEXT);  
+_setmode(_fileno(stdin), _O_U16TEXT);  
+  
+⚠️ Chỉ hoạt động trên hệ điều hành Windows, biên dịch bằng Visual Studio hoặc g++ có hỗ trợ wide string.  
+
+Ví dụ hoàn chỉnh:  
+
+#include "vietcpp.h"  
+
+bat_dau  
+windows  
+chuoi_tiengviet ten;  
+xuat L"Nhập tên của bạn: ";  
+doc_dong(cin, ten);  
+
+lap_for(so_nguyen i = 1; i <= 3; i++) {  
+    xuat L"Xin chào " << ten << L", lần thứ " << i << xuong_dong; 
+}  
+ket_thuc  
+  
+Kết quả:  
+  
+Nhập tên của bạn: A  
+Xin chào A, lần thứ 1  
+Xin chào A, lần thứ 2  
+Xin chào A, lần thứ 3  
+    
 
 Giải thích các từ khóa trong VietCPP  
 | Từ khóa / Macro              | Ý nghĩa / Tương đương trong C++ | Mô tả ngắn gọn                             
@@ -100,37 +132,7 @@ Giải thích các từ khóa trong VietCPP
 | **chuyen_so_sang_chuoi**     | to_string()                     | Chuyển số sang chuỗi                       |    
 | **xau_sstream**              | stringstream                    | Đối tượng xử lý chuỗi                      |    
 
-**Hệ thống hỗ trợ Unicode: windows**  
-Để xuất Unicode tiếng Việt (có dấu), cần có lệnh:  
-windows   
-Macro này thực chất là:  
-_setmode(_fileno(stdout), _O_U16TEXT);  
-_setmode(_fileno(stdin), _O_U16TEXT);  
-  
-⚠️ Chỉ hoạt động trên hệ điều hành Windows, biên dịch bằng Visual Studio hoặc g++ có hỗ trợ wide string.  
 
-Ví dụ hoàn chỉnh:  
-
-#include "vietcpp.h"  
-
-bat_dau  
-windows  
-chuoi_tiengviet ten;  
-xuat L"Nhập tên của bạn: ";  
-doc_dong(cin, ten);  
-
-lap_for(so_nguyen i = 1; i <= 3; i++) {  
-    xuat L"Xin chào " << ten << L", lần thứ " << i << xuong_dong; 
-}  
-ket_thuc  
-  
-Kết quả:  
-  
-Nhập tên của bạn: A  
-Xin chào A, lần thứ 1  
-Xin chào A, lần thứ 2  
-Xin chào A, lần thứ 3  
-  
  Mục tiêu của dự án  
 Giúp người mới học lập trình dễ hiểu hơn qua tiếng Việt Nam.  
 Hỗ trợ giáo dục phổ thông và đại học.  
